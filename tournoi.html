@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>
+      try {
+          const t = localStorage.getItem("theme");
+          if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
+              document.documentElement.classList.add("dark");
+          }
+      } catch (e) {
+      }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+  />
+  <link href="./dist/style.css" rel="stylesheet"/>
+  <script src="./js/theme.js" defer></script>
+  <script src="./js/nav.js" defer></script>
+  <title>Tournoi - Dragon Fan</title>
+  <meta
+      name="description"
+      content="Guide de fan Dragon Ball : personnages et inscription au tournoi. Projet Tailwind CSS v4."
+  />
+  <script src="./js/form.js" defer></script>
+</head>
+<body class="flex min-h-screen flex-col">
+<a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white"
+>Aller au contenu</a
+>
+
+<header
+    class="sticky top-0 z-40 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85"
+>
+  <div class="container-page flex h-16 items-center justify-between">
+    <a href="./index.html" class="flex items-center gap-2 font-display text-2xl tracking-wide">
+      <svg class="size-7" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" class="fill-brand-500"/>
+        <text x="16" y="21" text-anchor="middle" font-size="14" class="fill-red-700">★</text>
+      </svg>
+      <span>Dragon<span class="text-brand-700 dark:text-brand-400"> Fan</span></span>
+    </a>
+
+    <nav aria-label="Navigation principale" class="hidden md:block">
+      <ul class="flex items-center gap-1 text-sm font-semibold">
+        <li>
+          <a
+              href="./index.html"
+              class="rounded-lg px-3 py-2 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 aria-[current=page]:bg-brand-100 aria-[current=page]:text-brand-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:aria-[current=page]:bg-brand-900/40 dark:aria-[current=page]:text-brand-200"
+          >Accueil</a
+          >
+        </li>
+        <li>
+          <a
+              href="./personnages.html"
+              class="rounded-lg px-3 py-2 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 aria-[current=page]:bg-brand-100 aria-[current=page]:text-brand-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:aria-[current=page]:bg-brand-900/40 dark:aria-[current=page]:text-brand-200"
+          >Personnages</a
+          >
+        </li>
+        <li>
+          <a
+              href="./tournoi.html"
+              aria-current="page"
+              class="rounded-lg px-3 py-2 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 aria-[current=page]:bg-brand-100 aria-[current=page]:text-brand-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:aria-[current=page]:bg-brand-900/40 dark:aria-[current=page]:text-brand-200"
+          >Tournoi</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+          type="button"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Basculer entre thème clair et sombre"
+          class="rounded-lg p-2 text-slate-700 transition hover:bg-slate-100 active:scale-95 dark:text-slate-200 dark:hover:bg-slate-800"
+      >
+        <svg
+            class="size-5 dark:hidden"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+        >
+          <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+          />
+        </svg>
+        <svg
+            class="hidden size-5 dark:block"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+        >
+          <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+          />
+        </svg>
+      </button>
+      <button
+          type="button"
+          data-menu-button
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Ouvrir le menu"
+          class="rounded-lg p-2 text-slate-700 transition hover:bg-slate-100 active:scale-95 md:hidden dark:text-slate-200 dark:hover:bg-slate-800"
+      >
+        <svg
+            class="size-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <nav
+      id="mobile-menu"
+      data-menu
+      aria-label="Navigation mobile"
+      class="hidden border-t border-slate-200 md:hidden dark:border-slate-800"
+  >
+    <ul class="container-page flex flex-col gap-1 py-3 text-sm font-semibold">
+      <li>
+        <a
+            href="./index.html"
+            class="block rounded-lg px-3 py-2 hover:bg-slate-100 aria-[current=page]:bg-brand-100 aria-[current=page]:text-brand-900 dark:hover:bg-slate-800 dark:aria-[current=page]:bg-brand-900/40 dark:aria-[current=page]:text-brand-200"
+        >Accueil</a
+        >
+      </li>
+      <li>
+        <a
+            href="./personnages.html"
+            class="block rounded-lg px-3 py-2 hover:bg-slate-100 aria-[current=page]:bg-brand-100 aria-[current=page]:text-brand-900 dark:hover:bg-slate-800 dark:aria-[current=page]:bg-brand-900/40 dark:aria-[current=page]:text-brand-200"
+        >Personnages</a
+        >
+      </li>
+      <li>
+        <a
+            href="./tournoi.html"
+            aria-current="page"
+            class="block rounded-lg px-3 py-2 hover:bg-slate-100 aria-[current=page]:bg-brand-100 aria-[current=page]:text-brand-900 dark:hover:bg-slate-800 dark:aria-[current=page]:bg-brand-900/40 dark:aria-[current=page]:text-brand-200"
+        >Tournoi</a
+        >
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="flex-1">
+  <section class="container-page py-12 sm:py-16">
+    <div class="grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <h1 class="font-display text-5xl tracking-wide">Inscription au tournoi</h1>
+        <p class="mt-3 leading-relaxed text-slate-700 dark:text-slate-300">
+          Les champs marqués d'un astérisque (*) sont obligatoires.
+        </p>
+
+        <div
+            id="form-success"
+            tabindex="-1"
+            role="status"
+            class="mt-6 hidden rounded-xl border border-green-700 bg-green-50 p-5 text-green-900 dark:border-green-500 dark:bg-green-950 dark:text-green-100"
+        >
+          <p class="text-lg font-bold">Inscription validée !</p>
+          <p class="mt-1" data-success-text></p>
+        </div>
+
+        <!-- @container : les colonnes du formulaire dépendent de SA largeur, pas de celle de l'écran (chapitre 5) -->
+        <div class="@container">
+          <form id="tournoi-form" novalidate class="mt-8 space-y-6">
+            <div class="grid gap-6 @lg:grid-cols-2">
+              <div>
+                <label for="name" class="field-label label-required">Nom de guerrier</label>
+                <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    minlength="2"
+                    autocomplete="nickname"
+                    aria-describedby="name-error"
+                    class="field"
+                    placeholder="Ex : Son Guko"
+                />
+                <p
+                    id="name-error"
+                    data-error-for="name"
+                    role="alert"
+                    class="mt-1.5 hidden text-sm font-medium text-red-700 dark:text-red-400"
+                ></p>
+              </div>
+              <div>
+                <label for="email" class="field-label label-required">Email</label>
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    aria-describedby="email-error"
+                    class="field"
+                    placeholder="toi@exemple.fr"
+                />
+                <p
+                    id="email-error"
+                    data-error-for="email"
+                    role="alert"
+                    class="mt-1.5 hidden text-sm font-medium text-red-700 dark:text-red-400"
+                ></p>
+              </div>
+            </div>
+
+            <div class="grid gap-6 @lg:grid-cols-2">
+              <div>
+                <label for="race" class="field-label label-required">Race</label>
+                <select id="race" name="race" required aria-describedby="race-error" class="field">
+                  <option value="">Choisir…</option>
+                  <option>Saiyan</option>
+                  <option>Terrien</option>
+                  <option>Namek</option>
+                  <option>Divinité</option>
+                  <option>Alien</option>
+                </select>
+                <p
+                    id="race-error"
+                    data-error-for="race"
+                    role="alert"
+                    class="mt-1.5 hidden text-sm font-medium text-red-700 dark:text-red-400"
+                ></p>
+              </div>
+              <div>
+                <label for="date" class="field-label label-required">Date de ton combat</label>
+                <input id="date" name="date" type="date" required aria-describedby="date-error" class="field"/>
+                <p
+                    id="date-error"
+                    data-error-for="date"
+                    role="alert"
+                    class="mt-1.5 hidden text-sm font-medium text-red-700 dark:text-red-400"
+                ></p>
+              </div>
+            </div>
+
+            <!-- Radios en cartes : has-[:checked] + group (chapitre 6) -->
+            <fieldset aria-describedby="style-error">
+              <legend class="field-label label-required">Style de combat</legend>
+              <div class="mt-2 grid gap-3 @xl:grid-cols-3">
+                <label class="group choice-card">
+                  <input type="radio" name="style" value="Corps à corps" class="size-4 shrink-0 accent-brand-700"/>
+                  <span
+                      aria-hidden="true"
+                      class="text-2xl transition group-hover:scale-125 motion-reduce:transition-none"
+                  >👊</span
+                  >
+                  <span
+                      class="font-semibold group-has-[:checked]:text-brand-800 dark:group-has-[:checked]:text-brand-200"
+                  >Corps à corps</span
+                  >
+                </label>
+                <label class="group choice-card">
+                  <input
+                      type="radio"
+                      name="style"
+                      value="Techniques de ki"
+                      class="size-4 shrink-0 accent-brand-700"
+                  />
+                  <span
+                      aria-hidden="true"
+                      class="text-2xl transition group-hover:scale-125 motion-reduce:transition-none"
+                  >🔥</span
+                  >
+                  <span
+                      class="font-semibold group-has-[:checked]:text-brand-800 dark:group-has-[:checked]:text-brand-200"
+                  >Techniques de ki</span
+                  >
+                </label>
+                <label class="group choice-card">
+                  <input type="radio" name="style" value="Stratégie" class="size-4 shrink-0 accent-brand-700"/>
+                  <span
+                      aria-hidden="true"
+                      class="text-2xl transition group-hover:scale-125 motion-reduce:transition-none"
+                  >🧠</span
+                  >
+                  <span
+                      class="font-semibold group-has-[:checked]:text-brand-800 dark:group-has-[:checked]:text-brand-200"
+                  >Stratégie</span
+                  >
+                </label>
+              </div>
+              <p
+                  id="style-error"
+                  data-error-for="style"
+                  role="alert"
+                  class="mt-1.5 hidden text-sm font-medium text-red-700 dark:text-red-400"
+              ></p>
+            </fieldset>
+
+            <!-- Checkboxes en puces : peer + peer-checked (chapitre 6) -->
+            <fieldset aria-describedby="techniques-error">
+              <legend class="field-label label-required">Techniques maîtrisées (au moins une)</legend>
+              <div class="mt-2 flex flex-wrap gap-2">
+                <label
+                ><input type="checkbox" name="techniques" value="Vol" class="peer sr-only"/><span
+                    class="technique-chip"
+                >Vol</span
+                ></label
+                >
+                <label
+                ><input type="checkbox" name="techniques" value="Boule d'énergie" class="peer sr-only"/><span
+                    class="technique-chip"
+                >Boule d'énergie</span
+                ></label
+                >
+                <label
+                ><input type="checkbox" name="techniques" value="Téléportation" class="peer sr-only"/><span
+                    class="technique-chip"
+                >Téléportation</span
+                ></label
+                >
+                <label
+                ><input type="checkbox" name="techniques" value="Fusion" class="peer sr-only"/><span
+                    class="technique-chip"
+                >Fusion</span
+                ></label
+                >
+              </div>
+              <p
+                  id="techniques-error"
+                  data-error-for="techniques"
+                  role="alert"
+                  class="mt-1.5 hidden text-sm font-medium text-red-700 dark:text-red-400"
+              ></p>
+            </fieldset>
+
+            <div>
+              <label for="power" class="field-label"
+              >Niveau de puissance :
+                <output id="power-output" for="power" class="font-bold text-brand-800 dark:text-brand-300"
+                >50
+                </output
+                >
+                /100</label
+              >
+              <input
+                  id="power"
+                  name="power"
+                  type="range"
+                  min="1"
+                  max="100"
+                  value="50"
+                  class="w-full accent-brand-700"
+              />
+            </div>
+
+            <div>
+              <label for="message" class="field-label">Message à ton adversaire</label>
+              <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  maxlength="200"
+                  aria-describedby="message-count"
+                  class="field"
+                  placeholder="Optionnel, 200 caractères max"
+              ></textarea>
+              <!-- Compteur : la couleur change via la variante data-[limit=true] -->
+              <p
+                  id="message-count"
+                  data-limit="false"
+                  class="mt-1.5 text-right text-xs text-slate-600 tabular-nums data-[limit=true]:font-bold data-[limit=true]:text-red-700 dark:text-slate-400 dark:data-[limit=true]:text-red-400"
+              >
+                0/200 caractères
+              </p>
+            </div>
+
+            <div>
+              <label class="flex items-start gap-2"
+              ><input
+                  id="terms"
+                  name="terms"
+                  type="checkbox"
+                  required
+                  aria-describedby="terms-error"
+                  class="mt-1 size-4 accent-brand-700"
+              />
+                <span class="label-required">J'accepte le règlement du tournoi</span></label
+              >
+              <p
+                  id="terms-error"
+                  data-error-for="terms"
+                  role="alert"
+                  class="mt-1.5 hidden text-sm font-medium text-red-700 dark:text-red-400"
+              ></p>
+            </div>
+
+            <!-- grow / basis (chapitre 3) + disabled: et group-disabled: (chapitre 6) -->
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <button
+                  type="submit"
+                  class="group btn-primary disabled:cursor-not-allowed disabled:opacity-60 sm:grow"
+              >
+                <svg
+                    aria-hidden="true"
+                    class="hidden size-4 animate-spin group-disabled:block motion-reduce:animate-none"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                >
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"/>
+                  <path
+                      d="M22 12a10 10 0 0 0-10-10"
+                      stroke="currentColor"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                  />
+                </svg>
+                <span class="group-disabled:hidden">Valider mon inscription</span>
+                <span class="hidden group-disabled:inline">Envoi en cours…</span>
+              </button>
+              <button type="reset" class="btn-secondary sm:basis-48">Réinitialiser</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <aside
+          class="min-w-0 space-y-10 max-lg:border-t max-lg:border-slate-200 max-lg:pt-10 lg:col-span-1 dark:max-lg:border-slate-800"
+      >
+        <section aria-labelledby="faq-title">
+          <h2 id="faq-title" class="font-display text-3xl tracking-wide">Questions fréquentes</h2>
+          <div class="mt-4 space-y-3">
+            <details class="faq">
+              <summary>Qui peut participer ?</summary>
+              <p class="leading-relaxed">
+                Tout le monde : terriens, saiyans ou divinités. Aucun niveau minimum n'est requis.
+              </p>
+
+            </details>
+            <details class="faq">
+              <summary>Les techniques sont-elles obligatoires ?</summary>
+              <p class="leading-relaxed">Il faut en choisir au moins une pour valider ton profil de combattant.</p>
+            </details>
+            <details class="faq">
+              <summary>Puis-je modifier mon inscription ?</summary>
+              <p class="leading-relaxed">Oui, utilise « Réinitialiser » puis remplis à nouveau le formulaire.</p>
+            </details>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Bouton « retour en haut » : position fixed (chapitre 7), affiché après défilement -->
+  <a
+      href="#main"
+      data-back-to-top
+      data-visible="false"
+      aria-label="Revenir en haut de la page"
+      class="invisible fixed right-4 bottom-4 z-30 inline-flex size-12 items-center justify-center rounded-full bg-brand-700 text-white opacity-0 shadow-lg transition hover:bg-brand-800 active:scale-95 data-[visible=true]:visible data-[visible=true]:opacity-100 motion-reduce:transition-none"
+  >
+    <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+  </a>
+</main>
+
+<footer class="border-t border-slate-200 dark:border-slate-800">
+  <div
+      class="container-page flex flex-col items-center justify-between gap-2 py-8 text-sm text-slate-600 sm:flex-row dark:text-slate-400"
+  >
+    <p>Projet étudiant Tailwind CSS v4 (ESGI). Site de fans non officiel, sans but lucratif.</p>
+    <p>Équipe : Mathéo, Maxime, Matteo</p>
+  </div>
+</footer>
+</body>
+</html>
