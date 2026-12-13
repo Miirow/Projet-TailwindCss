@@ -25,7 +25,6 @@
   /* Animation personnalisée : la boule flotte */
   --animate-float: float 4s ease-in-out infinite;
   @keyframes float {
-<<<<<<< HEAD
     0%,
     100% {
       transform: translateY(0);
@@ -33,10 +32,6 @@
     50% {
       transform: translateY(-14px);
     }
-=======
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-14px); }
->>>>>>> f125e4d (Page Personnages)
   }
 }
 
@@ -173,10 +168,4 @@
     dark:peer-checked:hover:border-brand-800 dark:peer-checked:hover:bg-brand-800
     dark:peer-aria-invalid:border-red-400;
   }
-<<<<<<< HEAD
-
-  /* TODO équipe : ajouter ici les autres composants (carte, badge, champs de formulaire...) */
 }
-=======
-}
->>>>>>> f125e4d (Page Personnages)
